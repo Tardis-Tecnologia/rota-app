@@ -925,7 +925,7 @@ export default function MapScreen() {
   }, [healthLayerOn]);
 
   useEffect(() => {
-    if (Platform.OS === 'web' || !locationReady || catalogStartedRef.current) return;
+    if (!locationReady || catalogStartedRef.current) return;
     catalogStartedRef.current = true;
     let active = true;
     const origin = searchOrigin;
@@ -1128,73 +1128,6 @@ export default function MapScreen() {
     setPrefeituraModalVisible(true);
   }, []);
 
-  if (Platform.OS === 'web') {
-    return (
-      <View style={[styles.container, { backgroundColor: AppColors.background.default }]}>
-        <ScrollView style={[styles.webContainer, { backgroundColor: AppColors.background.default }]}>
-          <View style={styles.webHeader}>
-            <Ionicons name="compass-outline" size={32} color={AppColors.primary} />
-            <Text style={styles.webTitle}>Pontos de Interesse - {city.cityName}</Text>
-            <Text style={styles.webSubtitle}>
-              {traceRoute === '1' && typeof focusLat === 'string' && typeof focusLng === 'string'
-                ? 'A rota abriu aqui no Explorar. No celular, o caminho aparece traçado no mapa.'
-                : typeof focusLat === 'string' && typeof focusLng === 'string'
-                  ? 'A localização abriu aqui no Explorar. No celular, o mapa centraliza neste ponto.'
-                  : 'O mapa interativo está disponível apenas em dispositivos móveis. Use o app no celular para visualizar o mapa completo.'}
-            </Text>
-          </View>
-          {traceRoute === '1' && (routeLoading || activeRoute) ? (
-            <View style={styles.webRouteCard}>
-              {routeLoading ? (
-                <View style={styles.routeLoadingRow}>
-                  <ActivityIndicator color={AppColors.tab.active} />
-                  <Text style={styles.routeLoadingText}>Traçando caminho…</Text>
-                </View>
-              ) : activeRoute ? (
-                <>
-                  <Text style={styles.routeTitle} numberOfLines={1}>
-                    {routeDestName || 'Destino'}
-                  </Text>
-                  <View style={styles.routeMetaRow}>
-                    <View style={styles.routeMetaItem}>
-                      <Ionicons name="time-outline" size={16} color="#6d28d9" />
-                      <Text style={styles.routeMetaValue}>
-                        {formatRouteDuration(activeRoute.durationSeconds)}
-                      </Text>
-                    </View>
-                    <View style={styles.routeMetaItem}>
-                      <Ionicons name="navigate-outline" size={16} color="#6d28d9" />
-                      <Text style={styles.routeMetaValue}>
-                        {formatRouteDistance(activeRoute.distanceMeters)}
-                      </Text>
-                    </View>
-                  </View>
-                </>
-              ) : null}
-            </View>
-          ) : null}
-          <View style={styles.pontosList}>
-            {pontos.map((ponto) => (
-              <View key={ponto.id} style={styles.pontoCard}>
-                <View style={[styles.pontoIndicator, { backgroundColor: getMarkerColor(ponto.tipo) }]} />
-                <View style={styles.pontoContent}>
-                  <Text style={styles.pontoTitulo}>{ponto.titulo}</Text>
-                  <Text style={styles.pontoDescricao}>{ponto.descricao}</Text>
-                  <View style={styles.pontoCoords}>
-                  <Ionicons name="location-outline" size={14} color={AppColors.text.tertiary} />
-                    <Text style={styles.pontoCoordText}>
-                      {ponto.latitude.toFixed(4)}, {ponto.longitude.toFixed(4)}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            ))}
-          </View>
-        </ScrollView>
-      </View>
-    );
-  }
-
   if (loading) {
     return (
       <View style={[styles.centerContainer, { backgroundColor: AppColors.background.default }]}>
@@ -1357,6 +1290,7 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     paddingHorizontal: 16,
+    zIndex: 4,
   },
   dragHintWrap: {
     position: 'absolute',

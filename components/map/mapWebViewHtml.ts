@@ -483,6 +483,7 @@ export const MAP_WEBVIEW_HTML = `<!DOCTYPE html>
         });
         map.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
         bindMapEvents();
+        window.addEventListener('resize', function () { map.resize(); });
       }
 
       function handleCommand(raw) {

@@ -86,6 +86,13 @@ const servicesCards: ServiceCard[] = [
     iconColor: '#CA8A04',
     iconBg: '#FEF9C3',
   },
+  {
+    id: 'tourism',
+    title: 'Turismo',
+    icon: 'compass-outline',
+    iconColor: '#0369A1',
+    iconBg: '#E0F2FE',
+  },
 ];
 
 function ServicesListHeader() {
@@ -128,6 +135,11 @@ export default function ServicosScreen() {
 
     if (serviceId === 'demands') {
       router.push('/demands' as Href);
+      return;
+    }
+
+    if (serviceId === 'tourism') {
+      router.push('/turismo' as Href);
       return;
     }
 

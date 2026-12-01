@@ -634,54 +634,43 @@ export default function GuiaIndexScreen() {
   return (
     <GestureHandlerRootView style={styles.container} onLayout={onStageLayout}>
       <View style={styles.mapStage} pointerEvents="box-none">
-        {Platform.OS === 'web' ? (
-          <View style={styles.mapPlaceholder}>
-            <Ionicons name="map-outline" size={40} color={AppColors.gray[400]} />
-            <Text style={styles.mapPlaceholderText}>Mapa disponível no app mobile</Text>
-          </View>
-        ) : (
-          <MapLibreMapaView
-            ref={mapRef}
-            localizacao={mapRegion}
-            pontos={mapPointsForView}
-            markerVariant="card"
-            getMarkerColor={() => '#7C3AED'}
-            onRegionChangeComplete={handleMapRegionChangeComplete}
-            onUserGestureStart={focusMap}
-            onMarkerPress={handleMarkerPress}
-          />
-        )}
+        <MapLibreMapaView
+          ref={mapRef}
+          localizacao={mapRegion}
+          pontos={mapPointsForView}
+          markerVariant="card"
+          getMarkerColor={() => '#7C3AED'}
+          onRegionChangeComplete={handleMapRegionChangeComplete}
+          onUserGestureStart={focusMap}
+          onMarkerPress={handleMarkerPress}
+        />
         <View style={styles.mapOverlay} pointerEvents="box-none">
           <Animated.View
             style={[styles.mapControls, controlsStyle]}
             pointerEvents={controlsInteractive ? 'box-none' : 'none'}
           >
-            {Platform.OS !== 'web' && (
-              <>
-                <Pressable
-                  onPress={handleMyLocation}
-                  style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
-                >
-                  {locating ? (
-                    <ActivityIndicator size="small" color={AppColors.text.secondary} />
-                  ) : (
-                    <Ionicons name="locate-outline" size={20} color={AppColors.text.secondary} />
-                  )}
-                </Pressable>
-                <Pressable
-                  onPress={() => mapRef.current?.zoomBy(1, 200)}
-                  style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
-                >
-                  <Ionicons name="add-outline" size={22} color={AppColors.text.secondary} />
-                </Pressable>
-                <Pressable
-                  onPress={() => mapRef.current?.zoomBy(-1, 200)}
-                  style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
-                >
-                  <Ionicons name="remove-outline" size={22} color={AppColors.text.secondary} />
-                </Pressable>
-              </>
-            )}
+            <Pressable
+              onPress={handleMyLocation}
+              style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
+            >
+              {locating ? (
+                <ActivityIndicator size="small" color={AppColors.text.secondary} />
+              ) : (
+                <Ionicons name="locate-outline" size={20} color={AppColors.text.secondary} />
+              )}
+            </Pressable>
+            <Pressable
+              onPress={() => mapRef.current?.zoomBy(1, 200)}
+              style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
+            >
+              <Ionicons name="add-outline" size={22} color={AppColors.text.secondary} />
+            </Pressable>
+            <Pressable
+              onPress={() => mapRef.current?.zoomBy(-1, 200)}
+              style={({ pressed }) => [styles.mapButtonSmall, pressed && styles.mapButtonPressed]}
+            >
+              <Ionicons name="remove-outline" size={22} color={AppColors.text.secondary} />
+            </Pressable>
           </Animated.View>
         </View>
       </View>

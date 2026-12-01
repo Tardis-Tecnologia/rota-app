@@ -82,6 +82,7 @@ export default function RootLayout() {
           <Stack.Screen name="marketplace" options={{ headerShown: false }} />
           <Stack.Screen name="works" options={{ headerShown: false }} />
           <Stack.Screen name="demands" options={{ headerShown: false }} />
+          <Stack.Screen name="turismo" options={{ headerShown: false }} />
         </Stack>
             <StatusBar style="dark" />
           </ThemeProvider>

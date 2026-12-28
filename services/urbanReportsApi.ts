@@ -11,7 +11,7 @@ export type UrbanReportCategory =
   | 'SIDEWALK'
   | 'OTHER';
 
-export type UrbanReportStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED' | 'CANCELED';
+export type UrbanReportStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'REJECTED' | 'CLOSED' | 'CANCELED';
 
 export type UploadImageResponse = { id: string; publicUrl: string; path: string };
 
@@ -44,6 +44,21 @@ export interface UrbanReportResponseDto {
   relatedDemandId: string | null;
   createdAt: string;
   updatedAt: string;
+  acceptedAt?: string | null;
+  resolvedAt?: string | null;
+  inProgressAt?: string | null;
+}
+
+export const URBAN_REPORT_STATUS_LABEL: Record<string, string> = {
+  OPEN: 'Pendente',
+  IN_PROGRESS: 'Em andamento',
+  RESOLVED: 'Resolvido',
+  REJECTED: 'Rejeitado',
+};
+
+function omitDueAt<T extends Record<string, unknown>>(row: T): T {
+  const { dueAt: _dueAt, ...rest } = row;
+  return rest as T;
 }
 
 function requireToken(): string {
@@ -138,6 +153,21 @@ export async function createUrbanReport(
     throw new Error(await readErrorMessage(res));
   }
 
-  return (await res.json()) as UrbanReportResponseDto;
+  return omitDueAt((await res.json()) as UrbanReportResponseDto & Record<string, unknown>) as UrbanReportResponseDto;
+}
+
+export async function listMyUrbanReports(): Promise<UrbanReportResponseDto[]> {
+  const url = `${getApiBaseUrl()}${BASE_PATH}/urban-reports/mine`;
+  const res = await fetch(url, { method: 'GET', headers: authHeadersJson() });
+  if (!res.ok) throw new Error(await readErrorMessage(res));
+  const rows = (await res.json()) as Array<UrbanReportResponseDto & Record<string, unknown>>;
+  return rows.map((row) => omitDueAt(row) as UrbanReportResponseDto);
+}
+
+export async function getMyUrbanReport(id: string): Promise<UrbanReportResponseDto> {
+  const url = `${getApiBaseUrl()}${BASE_PATH}/urban-reports/mine/${encodeURIComponent(id)}`;
+  const res = await fetch(url, { method: 'GET', headers: authHeadersJson() });
+  if (!res.ok) throw new Error(await readErrorMessage(res));
+  return omitDueAt((await res.json()) as UrbanReportResponseDto & Record<string, unknown>) as UrbanReportResponseDto;
 }
 

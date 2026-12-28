@@ -143,6 +143,14 @@ export default function ProfileComponent({
                     onPress={() => handleMenuPress('Conta')}
                   />
                 ) : null}
+                {!isVisitante ? (
+                  <MenuItem
+                    icon="clipboard-outline"
+                    label="Meus chamados"
+                    iconColor="#0F766E"
+                    onPress={() => router.push('/chamados' as never)}
+                  />
+                ) : null}
                 {!isVisitante && user?.id ? (
                   <MenuItem
                     icon="images-outline"

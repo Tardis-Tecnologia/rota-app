@@ -106,6 +106,8 @@ const NotificationsList: React.FC<NotificationsListProps> = ({
           ) : null}
           {item.channelType === 'forum_community' && item.channelId ? (
             <Text style={styles.cardDescription}>Toque para abrir a comunidade</Text>
+          ) : item.channelType === 'urban_report' && item.channelId ? (
+            <Text style={styles.cardDescription}>Toque para ver o chamado</Text>
           ) : item.channelId ? (
             <Text style={styles.cardDescription}>Toque para abrir a mensagem</Text>
           ) : null}

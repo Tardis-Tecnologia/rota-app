@@ -87,6 +87,11 @@ export default function NotificationsScreen() {
           pathname: '/forum/communities/[id]',
           params: { id: item.channelId },
         });
+      } else if (item.channelType === 'urban_report' && item.channelId) {
+        router.push({
+          pathname: '/chamados/[id]' as never,
+          params: { id: item.channelId },
+        });
       } else if (item.channelType && item.channelId) {
         router.push({
           pathname: '/ChatTab',

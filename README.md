@@ -115,4 +115,4 @@ Maricá é uma cidade do estado do Rio de Janeiro, localizada na Região Metropo
 
 ## 📄 Licença
 
-Este projeto foi desenvolvido para uso da Prefeitura Municipal de Maricá.
+Este projeto foi desenvolvido para uso da Prefeitura Municipal de Maricá..

@@ -58,3 +58,26 @@ export function askCitizenAssistant(input: {
 export function confirmCitizenReport(draftToken: string): Promise<AssistantReply> {
   return postAssistant('/api/v1/assistant/citizen/confirm', { draftToken });
 }
+
+export type CitizenPredictiveView = {
+  cityName: string;
+  generatedAt: string;
+  weather: {
+    source: 'open-meteo' | 'simulated';
+    sourceNote: string;
+    maxProbability: number;
+    totalMm: number;
+  };
+  rain: { title: string; estimate: string; justification?: string; sourceNote: string };
+  healthPreventive: { title: string; estimate: string; justification?: string; sourceNote: string };
+  limitation: string;
+};
+
+export async function fetchCitizenPredictive(): Promise<CitizenPredictiveView> {
+  const response = await fetch(`${getApiBaseUrl()}/api/v1/predictive/citizen`, {
+    method: 'GET',
+    headers: await buildAuthHeaders(),
+  });
+  if (!response.ok) throw new Error(await readError(response));
+  return (await response.json()) as CitizenPredictiveView;
+}
